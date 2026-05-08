@@ -3,7 +3,7 @@ set search.path to MMO;
 
 create table conta(
     id serial primary key --criação da id da conta
-    usernome varchar(15) unique, --criação do nome com unique para que não se repita
+    username varchar(15) unique, --criação do nome com unique para que não se repita
     email varchar(50) unique,   --igualmente para o e-mail
     data_criacao int, 
     telefone varchar(11) null,  --null pois o telefone é opcional
@@ -13,7 +13,7 @@ create table conta(
 create table reinos(
     id serial primary key --criação da id dos reinos
     nome varchar(50) unique, --nome dos reinos deve ser único
-    capacidade int not null check (capacidade >= 0) --para que a capacidade não deve ser negativa  
+    capacidade int not null check (capacidade >= 0), --para que a capacidade não deve ser negativa  
     constraint fk_id_personagem foreign key(id_personagem) references personagem(id) --para identificar qualpersonagem pertente aquele reino
 )
 
@@ -29,8 +29,7 @@ create table personagem(
 create table guilda(
     id serial primary key --criação do id da guilda
     nome varchar(30) unique, --nome da guilda deve ser único
-    data_fundacao timestamp default_current_timestamp, --data de fundação é dada no momento da sua criação 
-
+    data_fundacao timestamp default_current_timestamp --data de fundação é dada no momento da sua criação 
 )
 --chave composta registro para que o mesmo personagem não entre 2x na mesma guilda
 -- faz o relacionamento entre guilda e o personagem
@@ -39,7 +38,7 @@ create table registro(
     id_personagem int, --para identificar qual personagem entrará na guilda
     data_registro timestamp default_current_timestamp,
     cargo varchar(15) not null,
-    constraint fk_id_personagem foreign key(id_personagem) references personagem(id) --para identificar o id daquele personagem e imperdir que ele entre mais de uma vez na mesma guilda
+    constraint fk_id_personagem foreign key(id_personagem) references personagem(id), --para identificar o id daquele personagem e imperdir que ele entre mais de uma vez na mesma guilda
     constraint fk_id_guilda foreign key(id_guilda) references guilda(id) 
 )
 
